@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { UnauthorizedException } from "../utils/appError.js";
 import { verifyAccessToken } from "../utils/jwt.js";
 import UserModel from "../models/user.model.js";
+import type { UserDocument } from "../models/user.model.js";
 
 const isAuthenticated = async (
   req: Request,
@@ -26,7 +27,7 @@ const isAuthenticated = async (
       throw new UnauthorizedException("User not found.");
     }
 
-    req.user = user;
+    req.user = user as UserDocument; // ✅ important
 
     next();
   } catch (error) {

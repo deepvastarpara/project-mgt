@@ -26,7 +26,11 @@ export const createTaskController = asyncHandler(
     throw new UnauthorizedException("Unauthorized. Please log in.");
     }
 
-    const userId = req.user._id;
+    if (!req.user) {
+      throw new Error("Unauthorized");
+    }
+
+    const userId = req.user._id.toString();
     const body = createTaskSchema.parse(req.body);
     const projectId = projectIdSchema.parse(req.params.projectId);
     const workspaceId = workspaceIdSchema.parse(req.params.workspaceId);
@@ -50,8 +54,11 @@ export const createTaskController = asyncHandler(
 
 export const updateTaskController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.user?._id;
+    if (!req.user) {
+      throw new Error("Unauthorized");
+    }
 
+    const userId = req.user._id.toString();
     const body = updateTaskSchema.parse(req.body);
 
     const taskId = taskIdSchema.parse(req.params.id);
@@ -77,8 +84,11 @@ export const updateTaskController = asyncHandler(
 
 export const getAllTasksController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.user?._id;
+    if (!req.user) {
+      throw new Error("Unauthorized");
+    }
 
+    const userId = req.user._id.toString();
     const workspaceId = workspaceIdSchema.parse(req.params.workspaceId);
 
     const filters = {
@@ -126,8 +136,11 @@ export const getAllTasksController = asyncHandler(
 
 export const getTaskByIdController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.user?._id;
+    if (!req.user) {
+      throw new Error("Unauthorized");
+    }
 
+    const userId = req.user._id.toString();
     const taskId = taskIdSchema.parse(req.params.id);
     const projectId = projectIdSchema.parse(req.params.projectId);
     const workspaceId = workspaceIdSchema.parse(req.params.workspaceId);
@@ -146,8 +159,11 @@ export const getTaskByIdController = asyncHandler(
 
 export const deleteTaskController = asyncHandler(
   async (req: Request, res: Response) => {
-    const userId = req.user?._id;
+    if (!req.user) {
+      throw new Error("Unauthorized");
+    }
 
+    const userId = req.user._id.toString();
     const taskId = taskIdSchema.parse(req.params.id);
     const workspaceId = workspaceIdSchema.parse(req.params.workspaceId);
 
